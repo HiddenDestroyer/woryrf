@@ -1,0 +1,13 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+ignore:
+  # The Avalonia UI project is not covered by unit tests in a meaningful way.
+  - "src/FluxTick.App/**"
+  # Generated sources.
+  - "**/obj/**"
+
+coverage:
+  status:
+    patch:
+      default:
+        # Report the coverage of a change in the pull request without failing the check.
+        informational: true

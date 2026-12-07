@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FluxTick.App.Localization"
+             xmlns:abs="using:FluxTick.Abstractions"
+             xmlns:vm="using:FluxTick.App.ViewModels"
+             x:Class="FluxTick.App.Views.AddAssetView"
+             x:DataType="vm:AddAssetViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="14,14,14,0">
+
+    <Grid Grid.Row="0" ColumnDefinitions="*,8,*">
+      <StackPanel Spacing="3">
+        <TextBlock Text="{loc:T Add_AssetClass}" Classes="muted" FontSize="11" FontWeight="SemiBold" />
+        <ComboBox ItemTemplate="{DynamicResource EnumLabelTemplate}" ItemsSource="{Binding AssetClasses}" SelectedItem="{Binding SelectedAssetClass}"
+                  IsEnabled="{Binding CanChangeClass}" HorizontalAlignment="Stretch" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" Spacing="3">
+        <TextBlock Text="{loc:T Add_DataSource}" Classes="muted" FontSize="11" FontWeight="SemiBold" />
+        <ComboBox ItemTemplate="{DynamicResource ProviderNameTemplate}" ItemsSource="{Binding AvailableProviders}" SelectedItem="{Binding SelectedProvider}" HorizontalAlignment="Stretch" />
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+      <TextBox Text="{Binding Query}" PlaceholderText="{loc:T Add_SearchPlaceholder}" />
+      <Button Grid.Column="1" Classes="primary" Content="{loc:T Add_Button}" Margin="8,0,0,0"
+              IsVisible="{Binding !CanSearch}" Command="{Binding AddTypedCommand}" />
+    </Grid>
+
+    <ProgressBar Grid.Row="2" IsIndeterminate="True" IsVisible="{Binding IsSearching}" Height="2" Margin="0,6,0,0" />
+
+    <TextBlock Grid.Row="3" Text="{Binding Message}" Classes="muted" FontSize="12" TextWrapping="Wrap" Margin="2,8,2,0" />
+
+    <ScrollViewer Grid.Row="4" Margin="0,6,0,0" VerticalScrollBarVisibility="Auto">
+      <ItemsControl ItemsSource="{Binding Results}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="abs:Asset">
+            <Button Classes="result" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="8,6"
+                    Command="{Binding $parent[UserControl].((vm:AddAssetViewModel)DataContext).AddCommand}"
+                    CommandParameter="{Binding}">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel>
+                  <TextBlock Text="{Binding Symbol}" FontWeight="SemiBold" />
+                  <TextBlock Text="{Binding DisplayName}" Classes="muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <ContentControl Grid.Column="1" Classes="classLabel" Content="{Binding AssetClass}" ContentTemplate="{DynamicResource EnumLabelTemplate}"
+                                Foreground="{DynamicResource MutedBrush}" FontSize="11" VerticalAlignment="Center" />
+              </Grid>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>
